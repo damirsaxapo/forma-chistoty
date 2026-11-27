@@ -71,13 +71,14 @@ function setupRooms() {
     container.append(panel);
   }
 }
-function showRoom(selected) {
+function showRoom(selected, persist = true) {
   for (const tab of tabs) {
     const active = tab === selected;
     tab.setAttribute('aria-selected', String(active));
     tab.tabIndex = active ? 0 : -1;
     document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
   }
+  if (persist) saveSelection();
 }
 setupRooms();
 tabs.forEach((tab, index) => {
@@ -140,9 +141,38 @@ function updateReceipt() {
     displayedFormat = formatKey;
   }
 }
-calculator.addEventListener('input', updateReceipt);
+const storageKey = 'forma-chistoty-estimate-v1';
+function saveSelection() {
+  const values = new FormData(calculator);
+  const state = { format: values.get('format'), area: area.value, extras: values.getAll('extra'), room: tabs.find(tab => tab.getAttribute('aria-selected') === 'true').dataset.room, date: visitDate.value, time: document.querySelector('#visit-time').value };
+  try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch {}
+}
+function restoreSelection() {
+  let state = {};
+  try { state = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+  const params = new URLSearchParams(location.search);
+  const selectedFormat = params.get('format') || state.format;
+  if (Object.hasOwn(formats, selectedFormat)) calculator.elements.format.value = selectedFormat;
+  const size = Number(params.get('area') || state.area);
+  if (Number.isInteger(size) && size >= 20 && size <= 200) area.value = String(size);
+  const additions = params.has('extras') ? params.get('extras').split(',') : state.extras;
+  if (Array.isArray(additions)) calculator.querySelectorAll('input[name=extra]').forEach(input => { input.checked = additions.includes(input.value); });
+  showRoom(tabs.find(tab => tab.dataset.room === state.room) || tabs[0], false);
+  if (typeof state.date === 'string' && state.date >= todayLocal()) visitDate.value = state.date;
+  const time = document.querySelector('#visit-time');
+  if ([...time.options].some(option => option.value === state.time)) time.value = state.time;
+  if (params.has('format') || params.has('area') || params.has('extras')) {
+    saveSelection();
+    try { history.replaceState(history.state, '', location.pathname + location.hash); } catch {}
+  }
+}
+restoreSelection();
+calculator.addEventListener('input', () => { updateReceipt(); saveSelection(); });
 calculator.addEventListener('submit', event => event.preventDefault());
-window.addEventListener('pageshow', updateReceipt);
+window.addEventListener('pageshow', event => {
+  if (event.persisted) restoreSelection();
+  updateReceipt();
+});
 updateReceipt();
 
 function estimateLines() {
@@ -166,7 +196,7 @@ function todayLocal() {
   const date = new Date();
   return [date.getFullYear(), String(date.getMonth() + 1).padStart(2, '0'), String(date.getDate()).padStart(2, '0')].join('-');
 }
-schedule.addEventListener('input', clearBooking);
+schedule.addEventListener('input', () => { clearBooking(); saveSelection(); });
 schedule.addEventListener('submit', event => {
   event.preventDefault();
   visitDate.min = todayLocal();
@@ -181,7 +211,6 @@ schedule.addEventListener('submit', event => {
 });
 document.querySelector('#show-estimate').addEventListener('click', () => {
   clearBooking();
-  schedule.reset();
   schedulePanel.open = false;
   visitDate.min = todayLocal();
   const container = document.querySelector('#line-items');
@@ -223,19 +252,3 @@ downloadButton.addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(url), 10000);
 });
 
-const hotspot = document.querySelector('.hotspot');
-const material = document.querySelector('#material');
-function setHotspot(open) {
-  material.hidden = !open;
-  hotspot.setAttribute('aria-expanded', String(open));
-}
-hotspot.addEventListener('click', () => setHotspot(material.hidden));
-document.addEventListener('click', event => {
-  if (!material.hidden && !material.contains(event.target) && !hotspot.contains(event.target)) setHotspot(false);
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !material.hidden) {
-    setHotspot(false);
-    hotspot.focus({ preventScroll: true });
-  }
-});
