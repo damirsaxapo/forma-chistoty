@@ -1,93 +1,98 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Калькулятор уборки — Форма чистоты</title>
-<meta name="description" content="Рассчитайте стоимость уборки по площади квартиры, сравните форматы, добавьте задачи по комнатам и сохраните смету."><meta name="theme-color" content="#f8f8f4"><link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=5af938add6"><link rel="stylesheet" href="pages.css?v=cd706103db"><script defer src="site.js?v=0d53b0ce26"></script><script defer src="app.js?v=a002e48563"></script>
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Калькулятор уборки — Форма чистоты</title>
+<meta content="Рассчитайте стоимость уборки по площади квартиры, сравните форматы, добавьте задачи по комнатам и сохраните смету." name="description"/><meta content="#f5f4ed" name="theme-color"/><link href="assets/mark.svg" rel="icon" type="image/svg+xml"/><link href="style.css?v=5af938add6" rel="stylesheet"/><link href="pages.css?v=cd706103db" rel="stylesheet"/><script defer="" src="site.js?v=0d53b0ce26"></script><script defer="" src="app.js?v=a002e48563"></script>
+<link href="blueprint.css?v=4af0b6fa1f" rel="stylesheet"/><script defer="" src="movement.js?v=de4efdff71"></script><link rel="stylesheet" href="assets/card-navigation.css?v=24f97f76f0">
+<script src="assets/card-navigation.js?v=9d9aec2345"></script>
+
+  
   <link rel="canonical" href="https://damirsaxapo.github.io/forma-chistoty/calculator.html">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="Калькулятор уборки — Форма чистоты">
   <meta property="og:description" content="Рассчитайте стоимость уборки по площади квартиры, сравните форматы, добавьте задачи по комнатам и сохраните смету.">
   <meta property="og:url" content="https://damirsaxapo.github.io/forma-chistoty/calculator.html">
-  <meta property="og:image" content="https://damirsaxapo.github.io/forma-chistoty/assets/previews/calculator.jpg?v=cf3b368691">
+  <meta property="og:image" content="https://damirsaxapo.github.io/forma-chistoty/assets/previews/calculator.jpg?v=38e5ea43ba">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:alt" content="Калькулятор уборки — Форма чистоты">
   <meta name="twitter:card" content="summary_large_image">
-</head><body id="top" data-page="calculator">
-<a class="skip" href="#main">К содержанию</a><header class="header shell"><a class="brand" href="index.html" aria-label="Форма чистоты, главная"><img src="assets/mark.svg" width="42" height="42" alt=""><span>форма<span>чистоты</span></span></a><button id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><i aria-hidden="true"></i><span>Меню</span></button><nav id="site-nav" class="navigation" aria-label="Навигация"><a href="services.html">Услуги</a><a href="approach.html">Подход</a><a href="cases.html">Примеры</a><a href="calculator.html" aria-current="page">Калькулятор</a></nav><a href="calculator.html" class="header-cta">Подобрать уборку</a></header>
-<main id="main"><div class="shell calc-crumbs"><nav class="breadcrumbs" aria-label="Хлебные крошки"><a href="index.html" class="crumb">Главная</a><i aria-hidden="true">/</i><span aria-current="page">Калькулятор</span></nav></div><form id="calculator">
-      <section id="estimate" class="estimate section-space">
-        <div class="shell">
-          <div class="estimate-head">
-            <div class="section-heading"><p class="eyebrow"><span class="line"></span>Подбор уборки</p><h1 class="calc-title">Сколько стоит <em>чистота?</em></h1></div>
-            <div class="area-picker">
-              <div class="area-control"><label for="area">Площадь квартиры</label><output for="area" id="area-value">50 м²</output></div>
-              <input type="range" min="20" max="200" step="1" value="50" id="area"><div class="limits"><span>20 м²</span><span>200 м²</span></div>
-            </div>
-          </div>
-          <fieldset id="services" class="format-comparison">
-            <legend>Выберите формат уборки</legend><p class="plan-note">Стоимость за всю квартиру. Время и состав команды указаны ориентировочно.</p>
-            <div class="format-grid">
-              <label class="format-card">
-                <input type="radio" name="format" value="regular" checked>
-                <span class="format-top"><strong>Поддерживающая</strong><i class="pick" aria-hidden="true"></i></span>
-                <span class="format-intro">Освежить дом между рабочими неделями.</span>
-                <span class="format-tasks">Полы и пыль, рабочая зона кухни, сантехника и зеркала.</span>
-                <span class="format-stats"><b data-plan-price="regular">4 000 ₽</b><span class="format-effort"><span data-duration="regular">≈ 2–3 ч</span><span data-team="regular">1 специалист</span></span></span>
-              </label>
-              <label class="format-card">
-                <input type="radio" name="format" value="deep">
-                <span class="format-top"><strong>Генеральная</strong><i class="pick" aria-hidden="true"></i></span>
-                <span class="format-intro">Навести порядок в каждом уголке.</span>
-                <span class="format-tasks">Всё из поддерживающей плюс фасады кухни, плитка, двери и плинтусы.</span>
-                <span class="format-stats"><b data-plan-price="deep">7 250 ₽</b><span class="format-effort"><span data-duration="deep">≈ 4–5 ч</span><span data-team="deep">2 специалиста</span></span></span>
-              </label>
-              <label class="format-card">
-                <input type="radio" name="format" value="renovation">
-                <span class="format-top"><strong>После ремонта</strong><i class="pick" aria-hidden="true"></i></span>
-                <span class="format-intro">Подготовить квартиру к переезду.</span>
-                <span class="format-tasks">Строительная пыль, фурнитура и следы отделки на стойких поверхностях.</span>
-                <span class="format-stats"><b data-plan-price="renovation">9 500 ₽</b><span class="format-effort"><span data-duration="renovation">≈ 6–7 ч</span><span data-team="renovation">2 специалиста</span></span></span>
-              </label>
-            </div>
-          </fieldset>
-          <a class="primary room-jump" href="#rooms">Выбрать работы по комнатам</a>
-        </div>
-      </section>
-      <section id="rooms" class="shell section-space">
-        <div class="section-heading"><p class="eyebrow"><span class="line"></span>Состав уборки</p><h2>Дом <em>по комнатам.</em></h2></div>
-        <div class="room-grid">
-          <div class="room-editor">
-            <div class="room-tabs" role="tablist" aria-label="Комнаты">
-              <button type="button" role="tab" id="room-kitchen" data-room="kitchen" aria-controls="panel-kitchen" aria-selected="true">Кухня</button>
-              <button type="button" role="tab" id="room-bathroom" data-room="bathroom" aria-controls="panel-bathroom" aria-selected="false" tabindex="-1">Ванная</button>
-              <button type="button" role="tab" id="room-living" data-room="living" aria-controls="panel-living" aria-selected="false" tabindex="-1">Комнаты</button>
-            </div>
-            <div id="room-panels"></div>
-          </div>
-          <aside class="receipt">
-            <img src="assets/mark.svg" alt="" width="45" height="45"><p class="receipt-heading">Ваша уборка</p>
-            <strong class="price" id="price" aria-live="polite">4 000 ₽</strong>
-            <div class="receipt-rows">
-              <p><span>Формат</span><b id="summary-format">Поддерживающая</b></p>
-              <p><span>Площадь</span><b id="summary-area">50 м²</b></p>
-              <p><span>По времени</span><b id="summary-duration">≈ 2–3 ч</b></p>
-              <p><span>Команда</span><b id="summary-team">1 специалист</b></p><p><span>Базовая уборка</span><b id="summary-base">4 000 ₽</b></p>
-              <p><span>Дополнения</span><b id="summary-extra">0 ₽</b></p>
-              <div id="summary-items"></div>
-            </div>
-            <button class="primary" id="show-estimate" type="button">Посмотреть смету</button><small>Демонстрационный расчёт</small>
-          </aside>
-        </div>
-      </section>
-    </form></main>
-<footer class="page-footer"><div class="shell footer-grid"><div><a class="brand" href="index.html" aria-label="Форма чистоты, главная"><img src="assets/mark.svg" width="42" height="42" alt=""><span>форма<span>чистоты</span></span></a><p>Демосайт студии клининга<br>Москва и область</p></div><nav aria-label="Разделы"><a href="services.html" class="foot-link">Услуги</a><a href="approach.html" class="foot-link">Подход</a><a href="cases.html" class="foot-link">Примеры</a><a href="calculator.html" class="foot-link">Калькулятор</a></nav><nav aria-label="Виды уборки"><a href="regular.html" class="foot-link">Поддерживающая уборка</a><a href="deep.html" class="foot-link">Генеральная уборка</a><a href="renovation.html" class="foot-link">Уборка после ремонта</a></nav><a href="#top" class="to-top">Наверх</a></div></footer><dialog id="estimate-dialog" aria-labelledby="dialog-heading"><div class="dialog-title"><img src="assets/mark.svg" width="36" height="36" alt=""><button type="button" id="close-dialog" aria-label="Закрыть смету">×</button></div><h2 id="dialog-heading">Ваша смета</h2><div id="line-items" class="line-items"></div><div class="dialog-total"><span>Итого</span><strong id="dialog-price"></strong></div><p>Демонстрационный расчёт. Сохраните смету или выберите удобное время для примера заявки.</p>
-    <details id="schedule-panel" class="schedule-panel"><summary>Запланировать уборку<i class="toggle" aria-hidden="true"></i></summary>
-      <form id="schedule">
-        <label>Дата уборки<input type="date" required id="visit-date"></label>
-        <label>Время приезда<select id="visit-time"><option>09:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option></select></label>
-        <button type="submit" class="primary">Сформировать демозаявку</button>
-      </form>
-    </details>
-    <p role="status" id="booking-status" hidden></p>
-    <button type="button" id="download-estimate" class="primary">Сохранить смету</button></dialog></body></html>
+</head><body data-page="calculator" id="top">
+<a class="skip" href="#main">К содержанию</a><header class="header shell"><a aria-label="Форма чистоты, главная" class="brand" href="index.html"><img alt="" height="42" src="assets/mark.svg" width="42"/><span>форма<span>чистоты</span></span></a><button aria-controls="site-nav" aria-expanded="false" id="menu-toggle" type="button"><i aria-hidden="true"></i><span>Меню</span></button><nav aria-label="Навигация" class="navigation" id="site-nav"><a href="services.html">Услуги</a><a href="approach.html">Подход</a><a href="cases.html">Примеры</a><a aria-current="page" href="calculator.html">Калькулятор</a></nav><a class="header-cta" href="calculator.html">Подобрать уборку</a></header>
+<main id="main"><div class="shell calc-crumbs"><nav aria-label="Хлебные крошки" class="breadcrumbs"><a class="crumb" href="index.html">Главная</a><i aria-hidden="true">/</i><span aria-current="page">Калькулятор</span></nav></div><form id="calculator">
+<section class="estimate section-space" id="estimate">
+<div class="shell">
+<div class="estimate-head">
+<div class="section-heading"><p class="eyebrow"><span class="line"></span>Подбор уборки</p><h1 class="calc-title">Сколько стоит <em>чистота?</em></h1></div>
+<div class="area-picker">
+<div class="area-control"><label for="area">Площадь квартиры</label><output for="area" id="area-value">50 м²</output></div>
+<input id="area" max="200" min="20" step="1" type="range" value="50"/><div class="limits"><span>20 м²</span><span>200 м²</span></div>
+</div>
+</div>
+<fieldset class="format-comparison" id="services">
+<legend>Выберите формат уборки</legend><p class="plan-note">Стоимость за всю квартиру. Время и состав команды указаны ориентировочно.</p>
+<div class="format-grid">
+<label class="format-card">
+<input checked="" name="format" type="radio" value="regular"/>
+<span class="format-top"><strong>Поддерживающая</strong><i aria-hidden="true" class="pick"></i></span>
+<span class="format-intro">Освежить дом между рабочими неделями.</span>
+<span class="format-tasks">Полы и пыль, рабочая зона кухни, сантехника и зеркала.</span>
+<span class="format-stats"><b data-plan-price="regular">4 000 ₽</b><span class="format-effort"><span data-duration="regular">≈ 2–3 ч</span><span data-team="regular">1 специалист</span></span></span>
+</label>
+<label class="format-card">
+<input name="format" type="radio" value="deep"/>
+<span class="format-top"><strong>Генеральная</strong><i aria-hidden="true" class="pick"></i></span>
+<span class="format-intro">Навести порядок в каждом уголке.</span>
+<span class="format-tasks">Всё из поддерживающей плюс фасады кухни, плитка, двери и плинтусы.</span>
+<span class="format-stats"><b data-plan-price="deep">7 250 ₽</b><span class="format-effort"><span data-duration="deep">≈ 4–5 ч</span><span data-team="deep">2 специалиста</span></span></span>
+</label>
+<label class="format-card">
+<input name="format" type="radio" value="renovation"/>
+<span class="format-top"><strong>После ремонта</strong><i aria-hidden="true" class="pick"></i></span>
+<span class="format-intro">Подготовить квартиру к переезду.</span>
+<span class="format-tasks">Строительная пыль, фурнитура и следы отделки на стойких поверхностях.</span>
+<span class="format-stats"><b data-plan-price="renovation">9 500 ₽</b><span class="format-effort"><span data-duration="renovation">≈ 6–7 ч</span><span data-team="renovation">2 специалиста</span></span></span>
+</label>
+</div>
+</fieldset>
+<a class="primary room-jump" href="#rooms">Выбрать работы по комнатам</a>
+</div>
+</section>
+<section class="shell section-space" id="rooms">
+<div class="section-heading"><p class="eyebrow"><span class="line"></span>Состав уборки</p><h2>Дом <em>по комнатам.</em></h2></div>
+<div class="room-grid">
+<div class="room-editor">
+<div aria-label="Комнаты" class="room-tabs" role="tablist">
+<button aria-controls="panel-kitchen" aria-selected="true" data-room="kitchen" id="room-kitchen" role="tab" type="button">Кухня</button>
+<button aria-controls="panel-bathroom" aria-selected="false" data-room="bathroom" id="room-bathroom" role="tab" tabindex="-1" type="button">Ванная</button>
+<button aria-controls="panel-living" aria-selected="false" data-room="living" id="room-living" role="tab" tabindex="-1" type="button">Комнаты</button>
+</div>
+<div id="room-panels"></div>
+</div>
+<aside class="receipt">
+<img alt="" height="45" src="assets/mark.svg" width="45"/><p class="receipt-heading">Ваша уборка</p>
+<strong aria-live="polite" class="price" id="price">4 000 ₽</strong>
+<div class="receipt-rows">
+<p><span>Формат</span><b id="summary-format">Поддерживающая</b></p>
+<p><span>Площадь</span><b id="summary-area">50 м²</b></p>
+<p><span>По времени</span><b id="summary-duration">≈ 2–3 ч</b></p>
+<p><span>Команда</span><b id="summary-team">1 специалист</b></p><p><span>Базовая уборка</span><b id="summary-base">4 000 ₽</b></p>
+<p><span>Дополнения</span><b id="summary-extra">0 ₽</b></p>
+<div id="summary-items"></div>
+</div>
+<button class="primary" id="show-estimate" type="button">Посмотреть смету</button><small>Демонстрационный расчёт</small>
+</aside>
+</div>
+</section>
+</form></main>
+<footer class="page-footer"><div class="shell footer-grid"><div><a aria-label="Форма чистоты, главная" class="brand" href="index.html"><img alt="" height="42" src="assets/mark.svg" width="42"/><span>форма<span>чистоты</span></span></a><p>Демосайт студии клининга<br/>Москва и область</p></div><nav aria-label="Разделы"><a class="foot-link" href="services.html">Услуги</a><a class="foot-link" href="approach.html">Подход</a><a class="foot-link" href="cases.html">Примеры</a><a class="foot-link" href="calculator.html">Калькулятор</a></nav><nav aria-label="Виды уборки"><a class="foot-link" href="regular.html">Поддерживающая уборка</a><a class="foot-link" href="deep.html">Генеральная уборка</a><a class="foot-link" href="renovation.html">Уборка после ремонта</a></nav><a class="to-top" href="#top">Наверх</a></div></footer><dialog aria-labelledby="dialog-heading" id="estimate-dialog"><div class="dialog-title"><img alt="" height="36" src="assets/mark.svg" width="36"/><button aria-label="Закрыть смету" id="close-dialog" type="button">×</button></div><h2 id="dialog-heading">Ваша смета</h2><div class="line-items" id="line-items"></div><div class="dialog-total"><span>Итого</span><strong id="dialog-price"></strong></div><p>Демонстрационный расчёт. Сохраните смету или выберите удобное время для примера заявки.</p>
+<details class="schedule-panel" id="schedule-panel"><summary>Запланировать уборку<i aria-hidden="true" class="toggle"></i></summary>
+<form id="schedule">
+<label>Дата уборки<input id="visit-date" required="" type="date"/></label>
+<label>Время приезда<select id="visit-time"><option>09:00–12:00</option><option>12:00–15:00</option><option>15:00–18:00</option></select></label>
+<button class="primary" type="submit">Сформировать демозаявку</button>
+</form>
+</details>
+<p hidden="" id="booking-status" role="status"></p>
+<button class="primary" id="download-estimate" type="button">Сохранить смету</button></dialog></body></html>
